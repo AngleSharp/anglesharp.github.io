@@ -3,9 +3,9 @@
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/migration/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: f9edfbecb8a147550d2c7bfe9a158633f4b94ec2
+> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
 
-This page is intentionally historical. For current package scope, supported target frameworks, and companion libraries, prefer the main [README](https://github.com/AngleSharp/AngleSharp/blob/f9edfbecb8a147550d2c7bfe9a158633f4b94ec2/README.md) and the [roadmap and ecosystem page](https://anglesharp.github.io/docs/anglesharp/general/upcoming/index.html.md).
+This page is intentionally historical. For current package scope, supported target frameworks, and companion libraries, prefer the main [README](https://github.com/AngleSharp/AngleSharp/blob/4e67ac4c270a1edbe26705d26f74c724978d305d/README.md) and the [roadmap and ecosystem page](https://anglesharp.github.io/docs/anglesharp/general/upcoming/index.html.md).
 
 ## Current Targets
 
