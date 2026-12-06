@@ -1,11 +1,11 @@
 {
-  "builtAt": "2026-11-29T13:00:38.457Z",
+  "builtAt": "2026-12-06T12:58:15.083Z",
   "projects": [
     {
       "id": "anglesharp",
       "repo": "AngleSharp/AngleSharp",
-      "ref": "4e67ac4c270a1edbe26705d26f74c724978d305d",
-      "commit": "4e67ac4c270a1edbe26705d26f74c724978d305d",
+      "ref": "a33e8dea29c936c7b4bc62aed68eeae6806aa5fd",
+      "commit": "a33e8dea29c936c7b4bc62aed68eeae6806aa5fd",
       "pages": 12
     },
     {

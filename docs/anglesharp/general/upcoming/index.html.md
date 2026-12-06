@@ -3,7 +3,7 @@
 > Source: https://anglesharp.github.io/docs/anglesharp/general/upcoming/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 This page replaces the older time-based "upcoming features" notes. Those notes were tied to pre-1.0 milestones and no longer describe the current project accurately.
 

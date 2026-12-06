@@ -3,7 +3,7 @@
 > Source: https://anglesharp.github.io/docs/anglesharp/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 This documentation focuses on AngleSharp.Core, the standards-driven parser, DOM, selector engine, and browsing-context infrastructure that the other AngleSharp projects build on.
 

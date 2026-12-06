@@ -3,7 +3,7 @@
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/options/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 The HTML parser comes with some options, which may be helpful to cover specific scenarios.
 
@@ -255,3 +255,5 @@ With `body` at level 2, the `p` at level 4 takes no element children, so the out
 Nothing of the document is dropped, but for such documents the tree deviates from the specification. Text still goes to the element it was opened in, so text that follows a closed sibling - `e` and `f` above - can come out of source order. Documents that stay within the limit are not affected.
 
 Setting `MaximumDepth` to zero or a negative value restores the default. Setting it to `Int32.MaxValue` lifts the limit and gives the tree exactly as specified, which is only safe for trusted input. The limit applies to parsing only: trees built or changed through the DOM API afterwards are not limited.
+
+The same limit applies to the list of active formatting elements. The HTML standard reconstructs every entry after the last open one before each text run and formatting start tag, so a document that closes and reopens formatting elements with different attributes keeps adding entries while the tree is already at the limit. Each paragraph then reopens one more element than the previous one, and the element count grows quadratically. To keep that list bounded, the parser drops its oldest entries when it reaches `MaximumDepth`, as if their end tag had been seen. Their formatting is not carried into later content; the rest of the document still parses. Documents that stay within the limit are not affected, and setting `MaximumDepth` to `Int32.MaxValue` lifts this bound as well.

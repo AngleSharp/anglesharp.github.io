@@ -11,7 +11,7 @@ This file concatenates the documentation of all 10 AngleSharp projects. Index: h
 > Source: https://anglesharp.github.io/docs/anglesharp/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 This documentation focuses on AngleSharp.Core, the standards-driven parser, DOM, selector engine, and browsing-context infrastructure that the other AngleSharp projects build on.
 
@@ -70,7 +70,7 @@ AngleSharp.Core intentionally keeps the parser and DOM implementation focused. T
 > Source: https://anglesharp.github.io/docs/anglesharp/general/basics/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 ### Requirements
 
@@ -235,7 +235,7 @@ The reason for this behavior is quite simple: Applying e.g. `Html` will remove a
 > Source: https://anglesharp.github.io/docs/anglesharp/general/features/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 This section collects historical implementation notes for major features. It does not aim to be an exhaustive, up-to-date product matrix. For the current package layout and companion projects, see the roadmap and ecosystem page.
 
@@ -496,7 +496,7 @@ More information can be found at:
 > Source: https://anglesharp.github.io/docs/anglesharp/general/upcoming/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 This page replaces the older time-based "upcoming features" notes. Those notes were tied to pre-1.0 milestones and no longer describe the current project accurately.
 
@@ -556,7 +556,7 @@ Avoid reading old roadmap language as a promise of current support. For up-to-da
 > Source: https://anglesharp.github.io/docs/anglesharp/general/performance/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 This page contains historical benchmark snapshots and qualitative guidance. For current numbers, rerun the benchmark projects in `src/AngleSharp.Benchmarks`, since parser performance and .NET runtime behavior change over time.
 
@@ -1013,7 +1013,7 @@ The results are displayed below.
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/api/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 ### Core API
 
@@ -1173,7 +1173,7 @@ The API of the interfaces / DOM objects has been changed in such a way, that it 
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/options/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 The HTML parser comes with some options, which may be helpful to cover specific scenarios.
 
@@ -1426,6 +1426,8 @@ Nothing of the document is dropped, but for such documents the tree deviates fro
 
 Setting `MaximumDepth` to zero or a negative value restores the default. Setting it to `Int32.MaxValue` lifts the limit and gives the tree exactly as specified, which is only safe for trusted input. The limit applies to parsing only: trees built or changed through the DOM API afterwards are not limited.
 
+The same limit applies to the list of active formatting elements. The HTML standard reconstructs every entry after the last open one before each text run and formatting start tag, so a document that closes and reopens formatting elements with different attributes keeps adding entries while the tree is already at the limit. Each paragraph then reopens one more element than the previous one, and the element count grows quadratically. To keep that list bounded, the parser drops its oldest entries when it reaches `MaximumDepth`, as if their end tag had been seen. Their formatting is not carried into later content; the rest of the document still parses. Documents that stay within the limit are not affected, and setting `MaximumDepth` to `Int32.MaxValue` lifts this bound as well.
+
 
 ---
 
@@ -1434,7 +1436,7 @@ Setting `MaximumDepth` to zero or a negative value restores the default. Setting
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/examples/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 This is a (growing) list of examples for every-day usage of AngleSharp.
 
@@ -1780,7 +1782,7 @@ We also register an event listener for this custom event in C#. Here we have int
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/forms/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 ### Standard Forms
 
@@ -1854,9 +1856,9 @@ Once a form is no longer a real form, but relies on JavaScript manipulation (or 
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/migration/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
-This page is intentionally historical. For current package scope, supported target frameworks, and companion libraries, prefer the main [README](https://github.com/AngleSharp/AngleSharp/blob/4e67ac4c270a1edbe26705d26f74c724978d305d/README.md) and the [roadmap and ecosystem page](https://anglesharp.github.io/docs/anglesharp/general/upcoming/index.html.md).
+This page is intentionally historical. For current package scope, supported target frameworks, and companion libraries, prefer the main [README](https://github.com/AngleSharp/AngleSharp/blob/a33e8dea29c936c7b4bc62aed68eeae6806aa5fd/README.md) and the [roadmap and ecosystem page](https://anglesharp.github.io/docs/anglesharp/general/upcoming/index.html.md).
 
 ### Current Targets
 
@@ -2077,7 +2079,7 @@ You can also directly make a PR for this guide if you figured something out that
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/questions/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 ### How to download a picture?
 
@@ -2547,7 +2549,7 @@ In any case, there is also the complication of a "guess" vs a "confident" pick. 
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/popovers/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
 > Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: 4e67ac4c270a1edbe26705d26f74c724978d305d
+> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
 
 AngleSharp.Core provides the DOM state and events for HTML popovers. A popover can be opened or
 closed through `showPopover()`, `hidePopover()`, and `togglePopover()`. `beforetoggle` fires
