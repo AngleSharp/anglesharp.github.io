@@ -8,12 +8,12 @@ Important notes:
 - Everything starts from a `BrowsingContext` created with a `Configuration` (e.g. `BrowsingContext.New(Configuration.Default)`); documents are loaded via `context.OpenAsync(...)` or parsed directly with `HtmlParser`.
 - The DOM follows the W3C/WHATWG specifications, so the API mirrors the browser DOM in PascalCase (`QuerySelector`, `TextContent`, `GetAttribute`, ...).
 - Capabilities beyond the core are opt-in companion packages that extend the configuration, e.g. `.WithCss()` (AngleSharp.Css), `.WithJs()` (AngleSharp.Js), `.WithXml()` (AngleSharp.Xml), `.WithDefaultLoader()` for loading resources.
-- Latest stable version of the core package: 1.11.0.
+- Latest stable version of the core package: 1.11.1.
 - Every page linked below is plain markdown. Append `index.html.md` to any page URL of this site to get its markdown version. All documentation in one file: https://anglesharp.github.io/llms-full.txt
 
 ## Projects
 
-- [AngleSharp](https://anglesharp.github.io/docs/anglesharp/index.html.md): The standards-driven HTML5 parser and DOM. — NuGet: AngleSharp 1.11.0 — status: stable
+- [AngleSharp](https://anglesharp.github.io/docs/anglesharp/index.html.md): The standards-driven HTML5 parser and DOM. — NuGet: AngleSharp 1.11.1 — status: stable
 - [AngleSharp.Css](https://anglesharp.github.io/docs/css/index.html.md): Full CSS parser, CSSOM, and style computation. — NuGet: AngleSharp.Css 1.6.0 — status: stable
 - [AngleSharp.Js](https://anglesharp.github.io/docs/js/index.html.md): Run JavaScript against the DOM via Jint. — NuGet: AngleSharp.Js 1.3.0 — status: stable
 - [AngleSharp.Xml](https://anglesharp.github.io/docs/xml/index.html.md): XML and DTD parsing with DOM capabilities. — NuGet: AngleSharp.Xml 1.4.0 — status: stable

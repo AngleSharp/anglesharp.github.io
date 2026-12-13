@@ -2,8 +2,8 @@
 
 > Source: https://anglesharp.github.io/docs/anglesharp/tutorials/api/
 > Project: AngleSharp (https://github.com/AngleSharp/AngleSharp)
-> Package: AngleSharp 1.11.0 — install with `dotnet add package AngleSharp`
-> Docs revision: a33e8dea29c936c7b4bc62aed68eeae6806aa5fd
+> Package: AngleSharp 1.11.1 — install with `dotnet add package AngleSharp`
+> Docs revision: 13d0c57a166738b66ca97ec42c50aad859452686
 
 ## Core API
 
